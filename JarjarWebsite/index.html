@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مركز جرجر للمبردات | Jerjer Cooling Center</title>
+
+<style>
+/* GLOBAL STYLES */
+body, html {
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", Tahoma, sans-serif;
+    color: #fff;
+    scroll-behavior: smooth;
+    background: url('https://cdn.salla.sa/EZYaDB/1G2rwud5CUDQl5SOK0Y2wRWzOSyFqQw16nyDoiLI.jpg') no-repeat center center fixed;
+    background-size: cover;
+}
+
+/* NAVIGATION */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(10,61,98,0.95);
+    padding: 10px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    color: #fff;
+    font-weight: bold;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+/* اسم المحل */
+.nav-right { font-size: 18px; }
+
+/* القائمة المنسدلة */
+.nav-left { position: relative; }
+.menu-toggle { font-size: 28px; cursor: pointer; display: block; }
+.menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: none;
+    position: absolute;
+    top: 50px;
+    left: 0;
+    background: rgba(10,61,98,0.95);
+    border-radius: 10px;
+    overflow: hidden;
+    width: 200px;
+    transition: all 0.3s ease;
+}
+.menu li a { display: block; padding: 12px 20px; color: #fff; text-decoration: none; transition: 0.3s; }
+.menu li a:hover { background: #0056b3; }
+.menu.show { display: block; }
+
+/* SECTIONS */
+section {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 50px 20px;
+    background: rgba(0,0,0,0.85);
+    border-radius: 20px;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 0.8s ease-out;
+}
+section h1, section h2, section p, .box {
+    color: #fff;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.8);
+}
+section.show { opacity: 1; transform: translateY(0); }
+
+/* HERO */
+.hero h1 { font-size: 36px; margin-bottom: 15px; }
+.hero p { font-size: 16px; line-height: 1.6; }
+
+/* GRID FOR BOXES */
+.grid { display: flex; flex-direction: column; gap: 15px; }
+.box {
+    background: rgba(255,255,255,0.2);
+    padding: 20px;
+    border-radius: 20px;
+    font-size: 16px;
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 0.5s ease, transform 0.5s ease, box-shadow 0.5s ease;
+}
+.box.show { opacity: 1; transform: translateY(0); }
+.box:hover { transform: translateY(-5px) scale(1.03); box-shadow: 0 20px 50px rgba(0,0,0,0.4); }
+
+/* CTA BUTTON */
+.cta a {
+    display: inline-flex;
+    gap: 10px;
+    padding: 14px 30px;
+    background: #007bff;
+    color: #fff;
+    font-weight: bold;
+    border-radius: 35px;
+    text-decoration: none;
+    margin-top: 20px;
+    transition: 0.3s;
+}
+.cta a:hover { background: #0056b3; transform: scale(1.05); }
+
+/* CONTACT IFRAME */
+.contact iframe { width: 100%; height: 300px; border-radius: 15px; border:0; }
+
+/* BOOKING FORM */
+#booking input, #booking select, #booking textarea { width: 100%; padding: 10px; margin:10px 0; border-radius:10px; border:none; }
+#booking button { padding:12px 25px; background:#007bff; color:#fff; border:none; border-radius:35px; font-weight:bold; cursor:pointer; transition:0.3s; }
+#booking button:hover { background:#0056b3; transform:scale(1.05); }
+
+/* FOOTER */
+footer { background: rgba(10,61,98,0.9); color: #fff; text-align: center; padding: 25px 10px; font-size: 14px; }
+
+/* RESPONSIVE */
+@media (min-width: 768px){
+    .menu { display: flex !important; position: static; flex-direction: row; gap: 20px; background: transparent; width: auto; border-radius: 0; }
+    .menu-toggle { display: none; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+    <div class="nav-left">
+        <div class="menu-toggle" id="menu-toggle">☰</div>
+        <ul class="menu" id="menu">
+            <li><a href="#about">من نحن</a></li>
+            <li><a href="#vision">رؤيتنا</a></li>
+            <li><a href="#services">خدماتنا</a></li>
+            <li><a href="#partners">شركاؤنا</a></li>
+            <li><a href="#contact">التواصل</a></li>
+            <li><a href="#booking">حجز أو استفسار</a></li>
+        </ul>
+    </div>
+    <div class="nav-right">مركز جرجر للمبردات</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <h1>مركز جرجر للمبردات | Jerjer Cooling Center</h1>
+    <p>محل متخصص في بيع وصيانة جميع أنواع المبردات للشاحنات، الآلات الثقيلة، وجميع أنواع السيارات.<br>
+    برعاية شركة بالحاج للمبردات | Sponsored by Belhaj Cooling Co.</p>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+    <h2>من نحن | About Us</h2>
+    <p>مركز جرجر للمبردات هو محل متخصص في بيع وصيانة جميع أنواع المبردات للشاحنات والآلات الثقيلة والسيارات، برعاية شركة بالحاج للمبردات.</p>
+</section>
+
+<!-- VISION -->
+<section id="vision">
+    <h2>رؤيتنا ورسالتنا | Vision & Mission</h2>
+    <div class="grid">
+        <div class="box"><strong>رؤيتنا | Vision</strong><br>أن نكون الخيار الأول في بيع وصيانة المبردات المحلية.</div>
+        <div class="box"><strong>رسالتنا | Mission</strong><br>تقديم خدمة عالية الجودة وسريعة لزبائننا، مع دعم برعاية شركة بالحاج للمبردات.</div>
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+    <h2>خدماتنا | Services</h2>
+    <div class="grid">
+        <div class="box">🔧 صيانة مبردات الشاحنات</div>
+        <div class="box">🚜 مبردات الآلات الثقيلة</div>
+        <div class="box">🚗 مبردات جميع أنواع السيارات</div>
+        <div class="box">⚙️ بيع قطع غيار المبردات</div>
+    </div>
+</section>
+
+<!-- PARTNERS -->
+<section id="partners">
+    <h2>شركاؤنا | Partners</h2>
+    <div class="grid">
+        <div class="box">🤝 برعاية شركة بالحاج للمبردات</div>
+    </div>
+</section>
+
+<!-- BOOKING / INQUIRY -->
+<section id="booking">
+    <h2>حجز أو استفسار إلكتروني | Booking & Inquiry</h2>
+    <form id="bookingForm">
+        <input type="text" name="name" placeholder="الاسم | Name" required>
+        <input type="tel" name="phone" placeholder="رقم الهاتف | Phone" required>
+        <select name="service" required>
+            <option value="">اختر الخدمة | Select Service</option>
+            <option value="truck">صيانة مبردات الشاحنات</option>
+            <option value="heavy">مبردات الآلات الثقيلة</option>
+            <option value="car">مبردات جميع أنواع السيارات</option>
+            <option value="parts">بيع قطع غيار المبردات</option>
+        </select>
+        <textarea name="message" placeholder="ملاحظات أو استفسار | Notes/Inquiry"></textarea>
+        <button type="submit">إرسال | Submit</button>
+    </form>
+    <p id="bookingMessage" style="margin-top:10px;font-weight:bold;"></p>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+    <h2>هل تحتاج خدمة صيانة أو استشارة؟</h2>
+    <a href="https://wa.me/218915856793" target="_blank">💬 تواصل معنا</a>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+    <h2>التواصل معنا</h2>
+    <div class="contact">
+        📍 طريق السواني – أمام جامع كريم – بالقرب من مشفى دنيا الفرح<br>
+        📞 0915856793 / 0925856793<br>
+        <iframe src="https://maps.google.com/maps?q=طريق%20السواني&z=13&output=embed"></iframe>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+© 2026 مركز جرجر للمبردات – برعاية شركة بالحاج للمبردات
+</footer>
+
+<script>
+// Toggle menu on mobile
+const menuToggle = document.getElementById('menu-toggle');
+const menu = document.getElementById('menu');
+menuToggle.addEventListener('click', () => { menu.classList.toggle('show'); });
+const menuLinks = menu.querySelectorAll('a');
+menuLinks.forEach(link => { link.addEventListener('click', () => { menu.classList.remove('show'); }); });
+
+// Section animation
+const sections = document.querySelectorAll('section');
+const boxes = document.querySelectorAll('.box');
+window.addEventListener('scroll', () => {
+    const triggerBottom = window.innerHeight * 0.85;
+    sections.forEach(section => { if(section.getBoundingClientRect().top < triggerBottom){ section.classList.add('show'); }});
+    boxes.forEach((box,index)=>{ if(box.getBoundingClientRect().top < triggerBottom){ setTimeout(()=>{box.classList.add('show');}, index*200); }});
+});
+
+// Booking form submit to WhatsApp
+const bookingForm = document.getElementById('bookingForm');
+const bookingMessage = document.getElementById('bookingMessage');
+
+bookingForm.addEventListener('submit', (e)=>{
+    e.preventDefault();
+    const name = bookingForm.name.value.trim();
+    const phone = bookingForm.phone.value.trim();
+    const service = bookingForm.service.value;
+    const message = bookingForm.message.value.trim();
+
+    if(name && phone && service){
+        bookingMessage.innerText = "✅ تم توجيهك إلى WhatsApp لإكمال الحجز...";
+        bookingMessage.style.color = "#00ff00";
+
+        const whatsappText = `حجز/استفسار من موقع مركز جرجر:%0Aالاسم: ${name}%0Aرقم الهاتف: ${phone}%0Aالخدمة: ${service}%0Aملاحظات: ${message}`;
+        const whatsappURL = `https://wa.me/218915856793?text=${whatsappText}`;
+        
+        setTimeout(()=>{ window.open(whatsappURL,'_blank'); }, 1000);
+
+        bookingForm.reset();
+    } else {
+        bookingMessage.innerText = "⚠️ يرجى تعبئة جميع الحقول المطلوبة";
+        bookingMessage.style.color = "#ff3333";
+    }
+});
+</script>
+
+</body>
+</html>
